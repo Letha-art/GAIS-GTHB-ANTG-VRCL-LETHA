@@ -1,0 +1,203 @@
+{
+  "entities": {
+    "User": {
+      "fields": {
+        "id": "string",
+        "email": "string",
+        "name": "string",
+        "createdAt": "timestamp"
+      }
+    },
+    "Site": {
+      "fields": {
+        "id": "string",
+        "ownerId": "string",
+        "name": "string",
+        "baseUrl": "string",
+        "topics": "array<string>",
+        "status": "string",
+        "createdAt": "timestamp",
+        "updatedAt": "timestamp"
+      }
+    },
+    "Page": {
+      "fields": {
+        "id": "string",
+        "siteId": "string",
+        "url": "string",
+        "title": "string",
+        "lastFetchedAt": "timestamp",
+        "lastHash": "string",
+        "status": "string"
+      }
+    },
+    "Chunk": {
+      "fields": {
+        "id": "string",
+        "siteId": "string",
+        "pageId": "string",
+        "url": "string",
+        "index": "integer",
+        "type": "string",
+        "text": "string",
+        "htmlSelector": "string",
+        "startOffset": "integer",
+        "endOffset": "integer",
+        "embedding": "array<number>",
+        "createdAt": "timestamp",
+        "updatedAt": "timestamp"
+      }
+    },
+    "ChunkChange": {
+      "fields": {
+        "id": "string",
+        "siteId": "string",
+        "pageId": "string",
+        "chunkOldId": "string",
+        "chunkNewId": "string",
+        "changeType": "string",
+        "oldText": "string",
+        "newText": "string",
+        "summary": "string",
+        "detectedAt": "timestamp"
+      }
+    },
+    "WatchJob": {
+      "fields": {
+        "id": "string",
+        "ownerId": "string",
+        "cron": "string",
+        "timeZone": "string",
+        "isActive": "boolean",
+        "lastRunAt": "timestamp"
+      }
+    }
+  },
+  "api": {
+    "auth": {
+      "loginWithGoogle": {
+        "method": "GET",
+        "path": "/api/auth/google"
+      },
+      "logout": {
+        "method": "POST",
+        "path": "/api/auth/logout"
+      },
+      "getCurrentUser": {
+        "method": "GET",
+        "path": "/api/auth/me"
+      }
+    },
+    "sites": {
+      "listSites": {
+        "method": "GET",
+        "path": "/api/sites"
+      },
+      "getSite": {
+        "method": "GET",
+        "path": "/api/sites/{id}"
+      },
+      "createSite": {
+        "method": "POST",
+        "path": "/api/sites"
+      },
+      "updateSite": {
+        "method": "PUT",
+        "path": "/api/sites/{id}"
+      },
+      "deleteSite": {
+        "method": "DELETE",
+        "path": "/api/sites/{id}"
+      }
+    },
+    "pages": {
+      "listPagesBySite": {
+        "method": "GET",
+        "path": "/api/sites/{siteId}/pages"
+      },
+      "getPage": {
+        "method": "GET",
+        "path": "/api/pages/{id}"
+      }
+    },
+    "chunks": {
+      "listChunksByPage": {
+        "method": "GET",
+        "path": "/api/pages/{pageId}/chunks"
+      }
+    },
+    "changes": {
+      "listChangesBySite": {
+        "method": "GET",
+        "path": "/api/sites/{siteId}/changes"
+      },
+      "listChangesByPage": {
+        "method": "GET",
+        "path": "/api/pages/{pageId}/changes"
+      },
+      "getChange": {
+        "method": "GET",
+        "path": "/api/changes/{id}"
+      }
+    },
+    "jobs": {
+      "getJob": {
+        "method": "GET",
+        "path": "/api/jobs/{id}"
+      },
+      "updateJob": {
+        "method": "PUT",
+        "path": "/api/jobs/{id}"
+      },
+      "triggerJobNow": {
+        "method": "POST",
+        "path": "/api/jobs/{id}/run"
+      }
+    }
+  },
+  "ui": {
+    "pages": [
+      {
+        "id": "Dashboard",
+        "route": "/",
+        "components": [
+          "StatsOverview",
+          "RecentChanges"
+        ]
+      },
+      {
+        "id": "Sites",
+        "route": "/sites",
+        "components": [
+          "SiteList",
+          "SiteForm"
+        ]
+      },
+      {
+        "id": "SiteDetail",
+        "route": "/sites/:id",
+        "components": [
+          "SiteHeader",
+          "PageTable",
+          "SiteChanges"
+        ]
+      },
+      {
+        "id": "PageDetail",
+        "route": "/pages/:id",
+        "components": [
+          "PageHeader",
+          "ChunkChangesList"
+        ]
+      },
+      {
+        "id": "Settings",
+        "route": "/settings",
+        "components": [
+          "JobSettings",
+          "NotificationSettings"
+        ]
+      }
+    ]
+  }
+}
